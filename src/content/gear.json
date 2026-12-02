@@ -99,13 +99,67 @@
     "details": "Made for me by my friend and former guitar tech, Ed Picard. You can hear it on the Fates Warning song Heal Me, OSI- All Gone Now (with lots of distortion), and OSI - No Celebrations."
   },
   {
+    "id": "goldtop-lp",
+    "title": "Gibson Les Paul",
+    "status": "current",
+    "caption": "19?? Gibson Les Paul - Gold Top",
+    "image": "../assets/images/guitars/2024_KoM_BattleScars_video_goldtop_LP.png",
+    "order": 12,
+    "details": "Seen in the 2024 Kings of Mercia video for 'Battle Scars'."
+  },
+  {
+    "id": "tele",
+    "title": "Fender Telecaster",
+    "status": "current",
+    "caption": "19?? Fender Telecaster - Natural",
+    "image": "../assets/images/guitars/2026_NSE_GoodEnough_video_natural_Tele.png",
+    "order": 13,
+    "details": "Seen in the 2026 North Sea Echoes video for 'Good Enough'."
+  },
+  {
     "id": "gibson-explorer",
     "title": "Gibson Explorer",
     "status": "past",
     "caption": "1981 Gibson Explorer - White",
     "image": "../assets/images/guitars/Explorer.jpg",
-    "order": 12,
+    "order": 50,
     "details": "Used heavily on the first 4 Fates Warning albums. Wish I never sold this one!"
+  },
+  {
+    "id": "ovation-black",
+    "title": "Ovation Acoustic",
+    "status": "past",
+    "caption": "19?? Ovation Acoustic - Black",
+    "image": "../assets/images/guitars/jm198602.jpg",
+    "order": 51,
+    "details": " "
+  },
+  {
+    "id": "acoustic-12",
+    "title": "Acoustic 12 String",
+    "status": "past",
+    "caption": "19?? Acoustic 12 String - Natural",
+    "image": "../assets/images/guitars/fw_va_Spectre_sessions_Epitath_intro.jpg",
+    "order": 52,
+    "details": "Photo from Victor Arduini, taken during the recording session for The Spectre Within. Jim playing the intro to 'Epitaph'."
+  },
+  {
+    "id": "black-lp",
+    "title": "Gibson Les Paul",
+    "status": "past",
+    "caption": "19?? Gibson Les Paul - Black",
+    "image": "../assets/images/guitars/1988_SilentCries_video_black_LP.png",
+    "order": 53,
+    "details": "Seen in the 1988 video for 'Silent Cries'."
+  },
+  {
+    "id": "natural-lp",
+    "title": "Gibson Les Paul",
+    "status": "past",
+    "caption": "19?? Gibson Les Paul - Natural",
+    "image": "../assets/images/guitars/1988_AnarchyDivine_video_natural_LP.png",
+    "order": 54,
+    "details": "Seen in the 1988 video for 'Anrachy Divine'."
   },
   {
     "id": "bc-rich-black",
@@ -113,7 +167,7 @@
     "status": "past",
     "caption": "1989 custom made BC Rich Gunslinger - Black",
     "image": "../assets/images/guitars/BC Rich Black.jpg",
-    "order": 13,
+    "order": 55,
     "details": "Also one in white. Both used for the Perfect Symmetry tours and while writing Parallels."
   },
   {
@@ -122,7 +176,7 @@
     "status": "past",
     "caption": "1990 Jackson Custom - Green",
     "image": "../assets/images/guitars/Jackson.jpg",
-    "order": 14,
+    "order": 56,
     "details": "This was actually Frank Aresti's guitar and was custom built for him. It had a built in JE-1500 preamp, which gave the guitar a nice mid-range/wah sound. You can hear it a lot on Parallels."
   },
   {
@@ -131,7 +185,25 @@
     "status": "past",
     "caption": "1990 Steinberger GS series with Transtrem - Blue",
     "image": "../assets/images/guitars/Steinberger.jpg",
-    "order": 15,
+    "order": 57,
     "details": "Used a lot for clean sounds on Parallels and Inside Out."
+  },
+  {
+    "id": "tobacco-prs",
+    "title": "PRS",
+    "status": "past",
+    "caption": "19?? PRS - Tobacco",
+    "image": "../assets/images/guitars/1991_PointOfView_video_tobacco_PRS.png",
+    "order": 58,
+    "details": "Seen in the 1991 video for 'Point Of View'."
+  },
+  {
+    "id": "taylor-acoustic",
+    "title": "Taylor Acoustic",
+    "status": "past",
+    "caption": "19?? Taylor Acoustic - Natural",
+    "image": "../assets/images/guitars/2013_Firefly_LiveMorningExtra_video_Taylor_acoustic.png",
+    "order": 59,
+    "details": "Seen in the 2013 live performance of 'Firefly' on the TV program, 'Live Morning Extra'."
   }
 ]

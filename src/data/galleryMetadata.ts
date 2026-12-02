@@ -39,8 +39,8 @@ export const galleryMetadata: Record<string, GalleryImageMeta> = {
     credit1: { name: '', url: '' },
     description: 'Terry Brown with Jim, recording Parallels.',
   },
-  '1994_01_Black PRS.jpg': {
-    credit1: { name: '', url: '' },
+  '1994_01_Black PRS_Credit_Frank_Forcino.jpg': {
+    credit1: { name: 'Frank Forcino', url: '' },
     description: '',
   },
   '2008_01_Sam Scorps.jpg': {
