@@ -30,7 +30,7 @@ export const galleryMetadata: Record<string, GalleryImageMeta> = {
   '1984_01_fw1984va18.jpg': {
     credit1: { name: '', url: '' },
     description: '1984 - Photo provided by Victor Arduini',
-  }, 
+  },
   '1986_01_Explorer.jpg': {
     credit1: { name: '', url: '' },
     description: '1981 Gibson Explorer (White)',
