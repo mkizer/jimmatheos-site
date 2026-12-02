@@ -27,9 +27,17 @@ export interface ProcessedGalleryImageMeta {
  * The year is always extracted from the filename pattern (e.g. `YYYY_NN`).
  */
 export const galleryMetadata: Record<string, GalleryImageMeta> = {
+  '1984_01_fw1984va18.jpg': {
+    credit1: { name: '', url: '' },
+    description: '1984 - Photo provided by Victor Arduini',
+  }, 
   '1986_01_Explorer.jpg': {
     credit1: { name: '', url: '' },
     description: '1981 Gibson Explorer (White)',
+  },
+  '1986_02_jm198601.jpg': {
+    credit1: { name: '', url: '' },
+    description: '1986 - Photo provided by Jim Matheos',
   },
   '1989_01_BC Rich Black.jpg': {
     credit1: { name: '', url: '' },
@@ -42,6 +50,10 @@ export const galleryMetadata: Record<string, GalleryImageMeta> = {
   '1994_01_Black PRS_Credit_Frank_Forcino.jpg': {
     credit1: { name: 'Frank Forcino', url: '' },
     description: '',
+  },
+  '1995_01_jm199501.jpg': {
+    credit1: { name: '', url: '' },
+    description: '1995 - Mike Portnoy & Jim - Photo provided by Jim Matheos',
   },
   '2008_01_Sam Scorps.jpg': {
     credit1: { name: '', url: '' },
