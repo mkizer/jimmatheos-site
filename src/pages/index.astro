@@ -1,12 +1,17 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Image from '~/components/common/Image.astro';
+import { Image as AstroImage } from 'astro:assets';
 import Button from '~/components/ui/Button.astro';
 import { Icon } from 'astro-icon/components';
 import AggregatedNewsCard from '~/components/news/AggregatedNewsCard.astro';
 import { getAggregatedNews } from '~/utils/aggregatedNews';
 
-import jimHeroPortrait from '~/assets/images/gallery/2017_03_jim.jpg';
+import jimHeroPortrait from '~/assets/images/gallery/2024_01_L1010599s_Credit_Jeremy Saffer.jpg';
+import { getGalleryImageMeta } from '~/data/galleryMetadata';
+
+const heroPortraitMeta = getGalleryImageMeta('2024_01_L1010599s_Credit_Jeremy Saffer.jpg');
+const showHeroPortraitCredits = false; // Set to false to hide the caption/credits below the hero portrait
 
 const metadata = {
   title: 'Jim Matheos — Official Website',
@@ -110,9 +115,12 @@ const latestNews = (await getAggregatedNews()).slice(0, 4);
         </div>
 
         <!-- Hero Portrait Image -->
-        <div class="md:col-span-5 order-1 md:order-2 flex justify-center">
-          <div
-            class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xl shadow-neutral-300/40 dark:shadow-2xl dark:shadow-black/80"
+        <div class="md:col-span-5 order-1 md:order-2 flex flex-col items-center">
+          <button
+            type="button"
+            onclick="document.getElementById('hero-portrait-dialog').showModal()"
+            aria-label="Expand portrait of Jim Matheos"
+            class="group relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xl shadow-neutral-300/40 dark:shadow-2xl dark:shadow-black/80 transition-all duration-300 hover:scale-[1.01] hover:border-neutral-400 dark:hover:border-neutral-700 focus:outline-none focus:ring-2 focus:ring-neutral-400 cursor-pointer block"
           >
             <Image
               src={jimHeroPortrait}
@@ -121,14 +129,126 @@ const latestNews = (await getAggregatedNews()).slice(0, 4);
               height={700}
               loading="eager"
               fetchpriority="high"
-              class="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-500"
+              class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
             />
             <div
               class="absolute inset-0 ring-1 ring-inset ring-black/5 dark:ring-white/10 rounded-3xl pointer-events-none"
             >
             </div>
-          </div>
+          </button>
+          {
+            showHeroPortraitCredits &&
+              (heroPortraitMeta.credits.length > 0 || heroPortraitMeta.year || heroPortraitMeta.description) && (
+                <div class="mt-3 text-center text-xs text-neutral-500 dark:text-neutral-400 max-w-xs sm:max-w-sm">
+                  <p>
+                    {heroPortraitMeta.credits.length > 0 && (
+                      <span>
+                        Photo by{' '}
+                        {heroPortraitMeta.credits.map((credit, idx) => (
+                          <>
+                            {credit.url ? (
+                              <a
+                                href={credit.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="underline decoration-neutral-400 hover:decoration-neutral-900 hover:text-neutral-900 dark:decoration-neutral-600 dark:hover:decoration-white dark:hover:text-white transition-colors"
+                              >
+                                {credit.name}
+                              </a>
+                            ) : (
+                              <span>{credit.name}</span>
+                            )}
+                            {idx < heroPortraitMeta.credits.length - 1 && ', '}
+                          </>
+                        ))}
+                      </span>
+                    )}
+                    {heroPortraitMeta.credits.length > 0 && heroPortraitMeta.year && (
+                      <span class="mx-1.5 text-neutral-400 dark:text-neutral-600">•</span>
+                    )}
+                    {heroPortraitMeta.year && <span>{heroPortraitMeta.year}</span>}
+                  </p>
+                  {heroPortraitMeta.description && (
+                    <p class="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-500">
+                      {heroPortraitMeta.description}
+                    </p>
+                  )}
+                </div>
+              )
+          }
         </div>
+
+        <!-- Hero Portrait Lightbox Dialog -->
+        <dialog
+          id="hero-portrait-dialog"
+          class="fixed inset-0 z-50 p-0 m-auto bg-transparent backdrop:bg-black/80 backdrop:backdrop-blur-sm max-w-[90vw] max-h-[90vh] rounded-lg overflow-hidden focus:outline-none"
+          onclick="this.close()"
+        >
+          <form method="dialog" class="relative flex flex-col justify-between max-h-[90vh]">
+            {/* Close Button */}
+            <button
+              type="submit"
+              aria-label="Close expanded portrait"
+              class="absolute top-4 right-4 z-50 bg-black/60 text-white hover:bg-black/90 w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold transition cursor-pointer"
+            >
+              ✕
+            </button>
+            {/* High-Res Render inside Modal */}
+            <div class="flex items-center justify-center overflow-hidden min-h-0">
+              <AstroImage
+                src={jimHeroPortrait}
+                alt="Jim Matheos"
+                width={1400}
+                class="max-w-full max-h-[75vh] w-auto object-contain mx-auto"
+              />
+            </div>
+            {/* Caption Bar */}
+            {
+              (heroPortraitMeta.credits.length > 0 || heroPortraitMeta.year || heroPortraitMeta.description) && (
+                <div
+                  class="shrink-0 w-full bg-white/95 dark:bg-neutral-900/90 backdrop-blur-md p-4 text-center border-t border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white"
+                  onclick="arguments[0]?.stopPropagation()"
+                >
+                  <p class="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+                    {heroPortraitMeta.credits.length > 0 && (
+                      <span>
+                        Photo by{' '}
+                        {heroPortraitMeta.credits.map((credit, idx) => (
+                          <>
+                            {credit.url ? (
+                              <a
+                                href={credit.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="underline decoration-neutral-400 hover:decoration-neutral-900 hover:text-neutral-950 dark:decoration-neutral-500 dark:hover:decoration-white dark:hover:text-white transition-colors"
+                              >
+                                {credit.name}
+                              </a>
+                            ) : (
+                              <span>{credit.name}</span>
+                            )}
+                            {idx < heroPortraitMeta.credits.length - 1 && ', '}
+                          </>
+                        ))}
+                      </span>
+                    )}
+                    {heroPortraitMeta.credits.length > 0 && heroPortraitMeta.year && (
+                      <span class="mx-2 text-neutral-400 dark:text-neutral-500">•</span>
+                    )}
+                    {heroPortraitMeta.year && (
+                      <span class="text-neutral-600 dark:text-neutral-400">{heroPortraitMeta.year}</span>
+                    )}
+                  </p>
+                  {heroPortraitMeta.description && (
+                    <p class="mt-1 text-xs text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto">
+                      {heroPortraitMeta.description}
+                    </p>
+                  )}
+                </div>
+              )
+            }
+          </form>
+        </dialog>
       </div>
     </div>
   </section>
@@ -234,3 +354,19 @@ const latestNews = (await getAggregatedNews()).slice(0, 4);
     </div>
   </section>
 </Layout>
+
+<style>
+  dialog[open] {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>

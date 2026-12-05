@@ -123,6 +123,10 @@ export const galleryMetadata: Record<string, GalleryImageMeta> = {
     credit1: { name: 'Jeremy Saffer', url: 'https://jeremysaffer.com/' },
     description: '',
   },
+  '2024_01_L1010599s_Credit_Jeremy Saffer.jpg': {
+    credit1: { name: 'Jeremy Saffer', url: 'https://jeremysaffer.com/' },
+    description: '',
+  },
 };
 
 export function getGalleryImageMeta(filename: string): ProcessedGalleryImageMeta {
