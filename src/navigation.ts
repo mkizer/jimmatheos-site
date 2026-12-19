@@ -26,10 +26,10 @@ export const headerData = {
       text: 'Images',
       href: getPermalink('/images'),
     },
-    {
-      text: 'Contact',
-      href: getPermalink('/contact'),
-    },
+    // {
+    //   text: 'Contact',
+    //   href: getPermalink('/contact'),
+    // },
   ],
 };
 
