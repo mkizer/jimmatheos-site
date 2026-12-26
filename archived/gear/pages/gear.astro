@@ -1,8 +1,8 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import GuitarAlbum from '~/components/gear/GuitarAlbum.astro';
-// import AmpsEffectsList from '~/components/gear/AmpsEffectsList.astro';
-// import RigDiagrams from '~/components/gear/RigDiagrams.astro';
+import AmpsEffectsList from '~/components/gear/AmpsEffectsList.astro';
+import RigDiagrams from '~/components/gear/RigDiagrams.astro';
 import { getCollection } from 'astro:content';
 
 const allGuitars = await getCollection('gear');
@@ -45,7 +45,7 @@ const metadata = {
         >
           Past Guitars ({pastGuitars.length})
         </a>
-        <!-- <a
+        <a
           href="#amps-effects"
           class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition shadow-sm"
         >
@@ -56,7 +56,7 @@ const metadata = {
           class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition shadow-sm"
         >
           Rig Diagrams
-        </a> -->
+        </a>
       </nav>
     </div>
 
@@ -85,15 +85,15 @@ const metadata = {
     <hr class="border-neutral-200 dark:border-neutral-800/80 my-16" />
 
     {/* Amps & Effects Section */}
-    <!-- <section id="amps-effects" class="scroll-mt-32">
+    <section id="amps-effects" class="scroll-mt-32">
       <AmpsEffectsList />
     </section>
 
-    <hr class="border-neutral-200 dark:border-neutral-800/80 my-16" /> -->
+    <hr class="border-neutral-200 dark:border-neutral-800/80 my-16" />
 
     {/* Rig Diagrams Section */}
-    <!-- <section id="rig-diagrams" class="scroll-mt-32">
+    <section id="rig-diagrams" class="scroll-mt-32">
       <RigDiagrams />
-    </section> -->
+    </section>
   </section>
 </Layout>

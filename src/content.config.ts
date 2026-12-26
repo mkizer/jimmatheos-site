@@ -18,8 +18,6 @@ export const BandEnum = z.enum([
   'John Arch',
 ]);
 
-export const GearStatusEnum = z.enum(['current', 'past']);
-
 const metadataDefinition = () =>
   z
     .object({
@@ -105,22 +103,7 @@ const discographyCollection = defineCollection({
     }),
 });
 
-const gearCollection = defineCollection({
-  loader: file('src/content/gear.json'),
-  schema: ({ image }) =>
-    z.object({
-      id: z.string(),
-      title: z.string().min(1),
-      status: GearStatusEnum,
-      caption: z.string().min(1),
-      image: image(),
-      details: z.string().optional(),
-      order: z.number().int().default(99),
-    }),
-});
-
 export const collections = {
   post: postCollection,
   discography: discographyCollection,
-  gear: gearCollection,
 };

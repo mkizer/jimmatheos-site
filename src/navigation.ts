@@ -15,10 +15,6 @@ export const headerData = {
       href: getPermalink('/discography'),
     },
     {
-      text: 'Gear',
-      href: getPermalink('/gear'),
-    },
-    {
       text: 'Videos',
       href: getPermalink('/videos'),
     },
@@ -41,7 +37,6 @@ export const footerData = {
         { text: 'News', href: getBlogPermalink() },
         { text: 'Bio', href: getPermalink('/bio') },
         { text: 'Discography', href: getPermalink('/discography') },
-        { text: 'Gear', href: getPermalink('/gear') },
       ],
     },
     {
