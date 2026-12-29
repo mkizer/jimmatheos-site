@@ -31,6 +31,18 @@ export const galleryMetadata: Record<string, GalleryImageMeta> = {
     credit1: { name: '', url: '' },
     description: '1984 - Photo provided by Victor Arduini',
   },
+  '1984_02_JM_FW_1984_Bill_O_Leary.jpg': {
+    credit1: { name: "Bill O'Leary", url: 'https://www.instagram.com/timelessconcertimages' },
+    description: '1984 - Fates Warning "Night on Bröcken" Tour (Brooklyn, NY)',
+  },
+  '1984_03_JM_FW_1984_Bill_O_Leary.jpg': {
+    credit1: { name: "Bill O'Leary", url: 'https://www.instagram.com/timelessconcertimages' },
+    description: '1984 - Fates Warning "Night on Bröcken" Tour (Brooklyn, NY)',
+  },
+  '1984_04_JM_FW_1984_Bill_O_Leary.jpg': {
+    credit1: { name: "Bill O'Leary", url: 'https://www.instagram.com/timelessconcertimages' },
+    description: '1984 - Fates Warning "Night on Bröcken" Tour (Brooklyn, NY)',
+  },
   '1986_01_Explorer.jpg': {
     credit1: { name: '', url: '' },
     description: '1981 Gibson Explorer (White)',
@@ -40,6 +52,10 @@ export const galleryMetadata: Record<string, GalleryImageMeta> = {
     description: '1986 - Photo provided by Jim Matheos',
   },
   '1988_01_JM_FW_NoExitTour_1988_Bill_O_Leary.jpg': {
+    credit1: { name: "Bill O'Leary", url: 'https://www.instagram.com/timelessconcertimages' },
+    description: '1988 - Fates Warning "No Exit" Tour (Colorado Springs, CO)',
+  },
+  '1988_02_JM_FW_NoExitTour_1988_Bill_O_Leary.jpg': {
     credit1: { name: "Bill O'Leary", url: 'https://www.instagram.com/timelessconcertimages' },
     description: '1988 - Fates Warning "No Exit" Tour (Colorado Springs, CO)',
   },
