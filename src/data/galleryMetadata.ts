@@ -39,6 +39,10 @@ export const galleryMetadata: Record<string, GalleryImageMeta> = {
     credit1: { name: '', url: '' },
     description: '1986 - Photo provided by Jim Matheos',
   },
+  '1988_01_JM_FW_NoExitTour_1988_Bill_O_Leary.jpg': {
+    credit1: { name: "Bill O'Leary", url: 'https://www.instagram.com/timelessconcertimages' },
+    description: '1988 - Fates Warning "No Exit" Tour (Colorado Springs, CO)',
+  },
   '1989_01_BC Rich Black.jpg': {
     credit1: { name: '', url: '' },
     description: '1989 custom made BC Rich Gunslinger (Black)',
